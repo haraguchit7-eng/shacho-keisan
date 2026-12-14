@@ -519,6 +519,9 @@ tbody th{
     grid-template-columns:1fr;
   }
 }
+.affiliate-btn{max-width:100%;text-align:center;margin-top:8px}
+.choice-card .affiliate-btn{display:flex;width:100%}
+@media(max-width:600px){.related{grid-template-columns:1fr}}
 </style>
 
 
@@ -783,6 +786,9 @@ tbody th{
   <td>NISA・国内株・投資信託など</td>
 </tr>
 
+<tr><th>公式サイト・広告リンク</th><td><a href="https://www.sbisec.co.jp/">SBI証券の公式サイト</a></td><td><div class="ad-note">PR / 楽天証券</div>
+<a class="affiliate-btn" href="https://ad2.trafficgate.net/t/r/1029/738/318497_398019" target="_blank" rel="nofollow sponsored noopener" data-affiliate="楽天証券" data-placement="comparison">選ばれてNo.1</a></td><td><div class="ad-note">PR / 松井証券</div>
+<a class="affiliate-btn" href="https://ad2.trafficgate.net/t/r/27/6012/318497_398019" target="_blank" rel="nofollow sponsored noopener" data-affiliate="松井証券" data-placement="comparison">松井証券の公式サイトを見る</a></td></tr>
 </tbody>
 
 </table>
@@ -853,6 +859,8 @@ SBI証券の特徴を見る →
 <a class="detail-link" href="rakuten-securities.html">
 楽天証券の特徴を見る →
 </a>
+<div class="ad-note">PR / 楽天証券</div>
+<a class="affiliate-btn" href="https://ad2.trafficgate.net/t/r/1029/738/318497_398019" target="_blank" rel="nofollow sponsored noopener" data-affiliate="楽天証券" data-placement="choice">選ばれてNo.1</a>
 
 </article>
 
@@ -879,6 +887,8 @@ SBI証券の特徴を見る →
 <a class="detail-link" href="matsui-securities.html">
 松井証券の特徴を見る →
 </a>
+<div class="ad-note">PR / 松井証券</div>
+<a class="affiliate-btn" href="https://ad2.trafficgate.net/t/r/27/6012/318497_398019" target="_blank" rel="nofollow sponsored noopener" data-affiliate="松井証券" data-placement="choice">松井証券の公式サイトを見る</a>
 
 </article>
 
@@ -1190,7 +1200,7 @@ SBI証券と松井証券の比較を見る →
 </p>
 
 <p>
-当サイトでは現在、松井証券とアフィリエイト提携しているため、
+当サイトでは現在、楽天証券・松井証券とアフィリエイト提携しているため、
 右記のボタンは広告リンクです。
 提携の有無だけを理由に特定の証券会社を推奨するものではありません。
 </p>
@@ -1203,6 +1213,7 @@ SBI証券と松井証券の比較を見る →
 <a
 class="affiliate-btn"
 href="https://ad2.trafficgate.net/t/r/27/6012/318497_398019"
+data-affiliate="松井証券" data-placement="bottom"
 target="_blank"
 rel="nofollow sponsored noopener">
 松井証券の公式サイトを見る
@@ -1219,6 +1230,11 @@ rel="nofollow sponsored noopener">
 </section>
 
 
+<section class="recommend-box">
+<div class="recommend-head"><h2>楽天証券を検討している方へ</h2><span class="pr-label">PR / アフィリエイト広告</span></div>
+<div class="recommend-inner"><div><p>楽天ポイントや楽天サービスとの連携を重視する方は、楽天証券のサービス内容も確認してみましょう。</p><p><a href="rakuten-securities.html">楽天証券の特徴を見る →</a></p></div><div class="recommend-cta"><div class="ad-note">PR / 楽天証券</div>
+<a class="affiliate-btn" href="https://ad2.trafficgate.net/t/r/1029/738/318497_398019" target="_blank" rel="nofollow sponsored noopener" data-affiliate="楽天証券" data-placement="bottom">選ばれてNo.1</a><p class="ad-note">※最新の条件はリンク先でご確認ください。</p></div></div>
+</section>
 <section id="faq">
 
 <h2>証券会社比較のよくある質問</h2>
@@ -1429,5 +1445,12 @@ NISA積立シミュレーター
 
 </footer>
 
+<script>
+document.addEventListener('click',function(event){
+  const link=event.target.closest('a[data-affiliate]');
+  if(!link || typeof gtag!=='function') return;
+  gtag('event','affiliate_click',{broker:link.dataset.affiliate,placement:link.dataset.placement,link_url:link.href});
+});
+</script>
 </body>
 </html>
