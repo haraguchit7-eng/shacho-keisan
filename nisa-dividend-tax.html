@@ -317,6 +317,15 @@ footer a{
     font-size:24px;
   }
 }
+
+.ad-disclosure{margin:0 0 24px;padding:16px 18px;border-left:5px solid #f59e0b;border-radius:12px;background:#fff7ed;color:#7c2d12;font-size:14px}
+.broker-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+.broker-card{padding:20px;border:1px solid #dbeafe;border-radius:14px;background:#fff;min-width:0}
+.broker-card h3{margin:0 0 10px;font-size:20px}
+.broker-card a.broker-ad{display:block;padding:12px;text-align:center;background:#2563eb;color:#fff;border-radius:10px;text-decoration:none;font-weight:800;overflow-wrap:anywhere}
+.ad-note{font-size:12px;color:#64748b}
+@media(max-width:700px){.broker-grid{grid-template-columns:1fr}}
+
 </style>
 
 </head>
@@ -336,6 +345,7 @@ footer a{
   </div>
 
   <article class="article">
+    <div class="ad-disclosure"><strong>広告について：</strong>当ページには楽天証券・松井証券のアフィリエイト広告が含まれます。広告の有無にかかわらず、制度や各社の特徴を公平に紹介する方針です。</div>
 
     <h1>NISAの配当金は非課税？税金がかかるケースと受取方法を解説</h1>
 
@@ -667,6 +677,27 @@ footer a{
       </p>
     </div>
 
+    <section class="point" aria-label="証券会社の広告">
+      <strong>PR / アフィリエイト広告</strong>
+      <p>これからNISA口座を検討する方は、取扱商品・手数料・ポイント・配当金の受取設定などを比較してください。すでに口座をお持ちの方は、まず利用中の証券会社で受取方式を確認しましょう。</p>
+      <div class="broker-grid">
+        <div class="broker-card">
+          <h3>楽天証券</h3>
+          <p><a href="rakuten-securities.html">楽天証券の特徴を確認する</a></p>
+          <!-- TG-Affiliate Banner Space -->
+          <a class="broker-ad" data-broker="rakuten" data-placement="after_receipt_check" href="https://ad2.trafficgate.net/t/r/1029/738/318497_398019" target="_blank" rel="nofollow sponsored noopener">選ばれてNo.1</a>
+          <!-- /TG-Affiliate Banner Space -->
+        </div>
+        <div class="broker-card">
+          <h3>松井証券</h3>
+          <p><a href="matsui-securities.html">松井証券の特徴を確認する</a></p>
+          <a class="broker-ad" data-broker="matsui" data-placement="after_receipt_check" href="https://ad2.trafficgate.net/t/r/27/6012/318497_398019" target="_blank" rel="nofollow sponsored noopener">松井証券の広告サイトを見る</a>
+        </div>
+      </div>
+      <p><a href="rakuten-vs-matsui.html">楽天証券と松井証券を比較する →</a></p>
+      <p class="ad-note">※広告リンクです。口座開設条件・サービスの詳細は各社の最新情報をご確認ください。NISA口座で買付できる金融機関は同一年に1社です。投資には元本割れのリスクがあります。</p>
+    </section>
+
 
     <h2>
       受取方式の変更は早めに行う
@@ -874,6 +905,27 @@ footer a{
     </p>
 
 
+    <section class="point" aria-label="証券会社の広告">
+      <strong>PR / アフィリエイト広告</strong>
+      <p>これからNISA口座を検討する方は、取扱商品・手数料・ポイント・配当金の受取設定などを比較してください。すでに口座をお持ちの方は、まず利用中の証券会社で受取方式を確認しましょう。</p>
+      <div class="broker-grid">
+        <div class="broker-card">
+          <h3>楽天証券</h3>
+          <p><a href="rakuten-securities.html">楽天証券の特徴を確認する</a></p>
+          <!-- TG-Affiliate Banner Space -->
+          <a class="broker-ad" data-broker="rakuten" data-placement="article_end" href="https://ad2.trafficgate.net/t/r/1029/738/318497_398019" target="_blank" rel="nofollow sponsored noopener">選ばれてNo.1</a>
+          <!-- /TG-Affiliate Banner Space -->
+        </div>
+        <div class="broker-card">
+          <h3>松井証券</h3>
+          <p><a href="matsui-securities.html">松井証券の特徴を確認する</a></p>
+          <a class="broker-ad" data-broker="matsui" data-placement="article_end" href="https://ad2.trafficgate.net/t/r/27/6012/318497_398019" target="_blank" rel="nofollow sponsored noopener">松井証券の広告サイトを見る</a>
+        </div>
+      </div>
+      <p><a href="rakuten-vs-matsui.html">楽天証券と松井証券を比較する →</a></p>
+      <p class="ad-note">※広告リンクです。口座開設条件・サービスの詳細は各社の最新情報をご確認ください。NISA口座で買付できる金融機関は同一年に1社です。投資には元本割れのリスクがあります。</p>
+    </section>
+
     <!-- 関連記事 -->
 
     <div class="related">
@@ -951,5 +1003,19 @@ footer a{
 
 </footer>
 
+<script>
+document.querySelectorAll('a[data-broker][data-placement]').forEach(function(link){
+  link.addEventListener('click',function(){
+    if(typeof gtag === 'function'){
+      gtag('event','affiliate_click',{
+        broker:link.dataset.broker,
+        placement:link.dataset.placement,
+        link_url:link.href,
+        page_path:location.pathname
+      });
+    }
+  });
+});
+</script>
 </body>
 </html>
