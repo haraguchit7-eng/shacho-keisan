@@ -704,7 +704,7 @@ tbody th{
 
 <div class="disclosure">
   <strong>広告・免責：</strong>
-  当ページにはアフィリエイト広告を含みます。
+  当ページには楽天証券・松井証券のアフィリエイト広告を含みます。
   本シミュレーターは一般的な試算であり、
   特定銘柄・金融商品の購入を推奨するものではありません。
 </div>
@@ -869,6 +869,12 @@ value="4">
 
 </section>
 
+
+<section class="card">
+<h2>計算結果を確認したら、証券会社の条件も比較</h2>
+<p>必要資産の試算をもとに、取扱商品・手数料・NISAの条件などを比較できます。口座開設を急ぐ必要はありません。</p>
+<p><a href="securities-comparison.html">SBI・楽天・松井証券の比較を見る →</a></p>
+</section>
 
 <section class="summary">
 
@@ -1314,45 +1320,33 @@ NISAの基本を見る →
 
 
 <section class="affiliate-box">
-
-<span class="label">
-PR / アフィリエイト広告
-</span>
-
+<span class="label">PR / アフィリエイト広告</span>
 <h2>実際に投資を始める前に証券会社も比較</h2>
-
-<p>
-NISA、手数料、取扱商品、ポイント、サポートなどは
-証券会社によって異なります。
-</p>
-
-<p>
-<a href="securities-comparison.html">
-主要証券会社を比較する →
+<p>NISA、手数料、取扱商品、ポイント、サポートなどは証券会社によって異なります。</p>
+<div class="grid">
+<article class="mini-card">
+<h3>楽天証券</h3>
+<p>楽天ポイントや楽天サービスとの連携を重視する方の比較候補です。</p>
+<p><a href="rakuten-securities.html">楽天証券の特徴・注意点を見る →</a></p>
+<div class="affiliate-note">楽天証券の広告リンク</div>
+<!-- TG-Affiliate Banner Space -->
+<a href="https://ad2.trafficgate.net/t/r/1029/738/318497_398019" target="_blank" rel="nofollow">
+選ばれてNo.1
 </a>
-</p>
-
-<p>
-<a href="sbi-vs-matsui.html">
-SBI証券と松井証券を比較する →
-</a>
-</p>
-
-<a
-class="affiliate-btn"
-href="https://ad2.trafficgate.net/t/r/27/6012/318497_398019"
-target="_blank"
-rel="nofollow sponsored noopener">
-松井証券の公式サイトを見る
-</a>
-
-<div class="affiliate-note">
-※上記ボタンはアフィリエイトリンクです。
-口座開設・投資判断は各社の最新条件を確認のうえご自身でご判断ください。
+<!-- /TG-Affiliate Banner Space -->
+</article>
+<article class="mini-card">
+<h3>松井証券</h3>
+<p>投資信託の保有ポイントや日本株取引の条件などを比較したい方の候補です。</p>
+<p><a href="matsui-securities.html">松井証券の特徴・注意点を見る →</a></p>
+<a class="affiliate-btn" href="https://ad2.trafficgate.net/t/r/27/6012/318497_398019" target="_blank" rel="nofollow sponsored noopener">松井証券の公式サイトを見る</a>
+</article>
 </div>
-
+<p><a href="securities-comparison.html">主要証券会社を比較する →</a></p>
+<p><a href="rakuten-vs-matsui.html">楽天証券と松井証券を比較する →</a></p>
+<p><a href="sbi-vs-matsui.html">SBI証券と松井証券を比較する →</a></p>
+<div class="affiliate-note">※上記の外部広告リンクはアフィリエイトリンクです。口座開設・投資判断は各社の最新条件を確認のうえご自身でご判断ください。</div>
 </section>
-
 
 <section id="faq">
 
@@ -1717,7 +1711,7 @@ function calculateDividend(){
     message +
     '<br><span style="font-weight:400">' +
     accountText +
-    ' また、「余裕を含む必要資産」は減配への安全性を保証するものではありません。</span>';
+    ' 配当金は毎月支払われるとは限らず、月間表示は年額の月平均です。NISAの投資枠や外国税はこの試算に反映していません。また、「余裕を含む必要資産」は減配への安全性を保証するものではありません。</span>';
 
 }
 
@@ -1742,5 +1736,23 @@ calculateDividend();
 
 </script>
 
+<script>
+document.addEventListener('click', function(event) {
+  const link = event.target.closest('a[href]');
+  if (!link || typeof gtag !== 'function') return;
+  const advertisers = {
+    'https://ad2.trafficgate.net/t/r/1029/738/318497_398019': 'rakuten',
+    'https://ad2.trafficgate.net/t/r/27/6012/318497_398019': 'matsui'
+  };
+  const advertiser = advertisers[link.getAttribute('href')];
+  if (advertiser) {
+    gtag('event', 'affiliate_click', {
+      advertiser: advertiser,
+      placement: 'article_end',
+      page_path: location.pathname
+    });
+  }
+});
+</script>
 </body>
 </html>
