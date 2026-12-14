@@ -95,6 +95,11 @@ th{width:210px;color:#fff;background:var(--navy)}
 .copyright{margin:18px 0 0;color:#64748b;font-size:12px}
 @media(max-width:800px){.site-nav{display:none}.point-grid,.related-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
 @media(max-width:540px){.header-inner,.container{width:min(100% - 28px,1000px)}.hero{padding:62px 18px 56px}.steps{grid-template-columns:1fr}}
+.rakuten-ad{margin:24px 0;padding:20px;border:1px solid #bfdbfe;border-radius:16px;background:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.ad-label{font-size:12px;color:#475569;font-weight:800}
+.rakuten-ad-button{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 30px;background:#1d4ed8;color:#fff;border-radius:12px;text-decoration:none;font-weight:900;max-width:100%}
+.rakuten-ad-button:hover{background:#1e40af}
+.rakuten-ad small{font-size:12px;color:#64748b}
 </style>
 
 <script type="application/ld+json">
@@ -144,7 +149,7 @@ th{width:210px;color:#fff;background:var(--navy)}
 
   <div class="disclosure">
     <strong>広告について：</strong>
-    当ページには今後アフィリエイト広告を掲載する場合があります。広告の有無にかかわらず、メリット・デメリットを公平に掲載する方針です。
+    当ページにはアフィリエイト広告が含まれます。広告の有無にかかわらず、メリット・デメリットを公平に掲載する方針です。
   </div>
 
   <div class="summary">
@@ -152,6 +157,14 @@ th{width:210px;color:#fff;background:var(--navy)}
     楽天証券は、楽天ポイントを投資に活用したい人、楽天カードや楽天銀行との連携を重視する人、NISAで長期投資を始めたい人の比較候補です。
   </div>
 
+  
+    <div class="rakuten-ad">
+      <span class="ad-label">PR / 楽天証券</span>
+      <!-- TG-Affiliate Banner Space -->
+      <a class="rakuten-ad-button" href="https://ad2.trafficgate.net/t/r/1029/738/318497_398019" target="_blank" rel="nofollow sponsored noopener" data-affiliate="楽天証券" data-placement="top">選ばれてNo.1</a>
+      <!-- /TG-Affiliate Banner Space -->
+      <small>最新のサービス・口座開設条件はリンク先でご確認ください。</small>
+    </div>
   <section id="features">
     <h2>楽天証券の基本情報</h2>
     <div class="table-wrap">
@@ -201,6 +214,14 @@ th{width:210px;color:#fff;background:var(--navy)}
     </div>
   </section>
 
+  
+    <div class="rakuten-ad">
+      <span class="ad-label">PR / 楽天証券</span>
+      <!-- TG-Affiliate Banner Space -->
+      <a class="rakuten-ad-button" href="https://ad2.trafficgate.net/t/r/1029/738/318497_398019" target="_blank" rel="nofollow sponsored noopener" data-affiliate="楽天証券" data-placement="merits">選ばれてNo.1</a>
+      <!-- /TG-Affiliate Banner Space -->
+      <small>最新のサービス・口座開設条件はリンク先でご確認ください。</small>
+    </div>
   <section>
     <h2>楽天証券のデメリット・注意点</h2>
     <div class="point-grid">
@@ -271,6 +292,14 @@ th{width:210px;color:#fff;background:var(--navy)}
     </div>
   </section>
 
+  
+    <div class="rakuten-ad">
+      <span class="ad-label">PR / 楽天証券</span>
+      <!-- TG-Affiliate Banner Space -->
+      <a class="rakuten-ad-button" href="https://ad2.trafficgate.net/t/r/1029/738/318497_398019" target="_blank" rel="nofollow sponsored noopener" data-affiliate="楽天証券" data-placement="account_opening">選ばれてNo.1</a>
+      <!-- /TG-Affiliate Banner Space -->
+      <small>最新のサービス・口座開設条件はリンク先でご確認ください。</small>
+    </div>
   <section>
     <h2>SBI証券・松井証券との違い</h2>
     <div class="table-wrap">
@@ -300,6 +329,14 @@ th{width:210px;color:#fff;background:var(--navy)}
     </div>
   </section>
 
+  
+    <div class="rakuten-ad">
+      <span class="ad-label">PR / 楽天証券</span>
+      <!-- TG-Affiliate Banner Space -->
+      <a class="rakuten-ad-button" href="https://ad2.trafficgate.net/t/r/1029/738/318497_398019" target="_blank" rel="nofollow sponsored noopener" data-affiliate="楽天証券" data-placement="bottom">選ばれてNo.1</a>
+      <!-- /TG-Affiliate Banner Space -->
+      <small>最新のサービス・口座開設条件はリンク先でご確認ください。</small>
+    </div>
   <section class="related">
     <h2>関連記事・シミュレーター</h2>
     <div class="related-grid">
@@ -332,5 +369,12 @@ th{width:210px;color:#fff;background:var(--navy)}
     <p class="copyright">© 社長の計算機</p>
   </div>
 </footer>
+<script>
+document.addEventListener('click',function(event){
+  const link=event.target.closest('a[data-affiliate]');
+  if(!link || typeof gtag!=='function') return;
+  gtag('event','affiliate_click',{broker:link.dataset.affiliate,placement:link.dataset.placement,link_url:link.href});
+});
+</script>
 </body>
 </html>
