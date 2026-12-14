@@ -319,6 +319,15 @@ footer a{
     font-size:14px;
   }
 }
+
+.ad-disclosure{margin:0 0 24px;padding:14px 18px;background:#fff7ed;border-left:4px solid #f59e0b;border-radius:8px;font-size:14px;color:#7c2d12}
+.broker-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
+.broker-card{border:1px solid #dbeafe;border-radius:16px;padding:20px;background:#f8fafc;overflow-wrap:anywhere}
+.broker-card h3{margin:0 0 12px}
+.broker-card a.ad-link,.broker-card .rakuten-ad a{display:block;padding:12px;text-align:center;background:#1d4ed8;color:white;border-radius:10px;text-decoration:none;font-weight:700}
+.broker-card .rakuten-ad a{background:#a50000}
+.ad-note{font-size:13px;color:#64748b}
+@media(max-width:700px){.broker-grid{grid-template-columns:1fr}th,td{padding:8px;overflow-wrap:anywhere}}
 </style>
 </head>
 
@@ -337,6 +346,7 @@ footer a{
   </div>
 
   <article class="article">
+    <div class="ad-disclosure"><strong>広告・PR：</strong>当ページにはアフィリエイト広告が含まれます。広告の有無にかかわらず、各サービスの特徴や注意点を公平に掲載する方針です。</div>
 
     <h1>配当金で月50万円もらうにはいくら必要？必要資産を利回り別に計算</h1>
     <p>
@@ -352,7 +362,7 @@ footer a{
     <div class="box">
   <strong>結論：配当金で月50万円もらうには、約1億〜2億円の資産が目安です。</strong><br><br>
 
-  月50万円の配当金は年間600万円です。<br>
+  月50万円の配当金は年間600万円です。月額は年間配当金を12で割った平均であり、毎月入金されるとは限りません。<br>
   必要資産は配当利回りによって変わり、税引前なら<br><br>
 
   ・利回り3％：約2億円<br>
@@ -425,7 +435,7 @@ footer a{
     <h2 id="tax">税引後で月50万円を得るには？</h2>
 
     <p>
-      通常、配当金には約20％の税金がかかります。
+      以下は税率を約20％と仮定した概算です。
       そのため、手取りで月50万円を得たい場合は、税引前では年間約750万円程度の配当金が必要になることがあります。
     </p>
 
@@ -465,7 +475,7 @@ footer a{
     </p>
 
     <p>
-      通常口座では配当金に約20％の税金がかかるため、NISAを活用することで手取り額を増やせる可能性があります。
+      課税口座では配当金に税金がかかるため、NISAを活用することで手取り額を増やせる可能性があります。
     </p>
 
     <p>
@@ -483,6 +493,7 @@ footer a{
       </ul>
     </div>
 
+    <div class="point"><strong>証券会社を比較する</strong><p>NISAや配当金投資に利用する証券会社は、取扱商品、手数料、配当金の受取方法などを比較できます。</p><a href="securities-comparison.html">SBI証券・楽天証券・松井証券の比較を見る</a></div>
     <h2 id="risk">高配当株だけに頼るリスク</h2>
 
     <p>
@@ -585,6 +596,23 @@ footer a{
       まずは月1万円・月5万円・月10万円と段階的に目標を設定し、長期的に資産形成を進めましょう。
     </p>
 
+    <section aria-labelledby="broker-heading">
+<h2 id="broker-heading">配当金投資に利用する証券会社を比較する</h2>
+<p>口座を選ぶ際は、取扱商品、手数料、NISAへの対応、使いやすさなどを確認しましょう。</p>
+<div class="broker-grid">
+<div class="broker-card"><h3>楽天証券</h3><p>楽天のサービスとの連携や取扱商品などを確認したい方へ。</p><p><a href="rakuten-securities.html">楽天証券の特徴・注意点を見る</a></p><div class="rakuten-ad" data-broker="rakuten"><span class="ad-note">広告（PR）</span>
+<!-- TG-Affiliate Banner Space -->
+<a href="https://ad2.trafficgate.net/t/r/1029/738/318497_398019" target="_blank" rel="nofollow">
+選ばれてNo.1
+</a>
+<!-- /TG-Affiliate Banner Space -->
+</div></div>
+<div class="broker-card"><h3>松井証券</h3><p>日本株やNISAの取引条件、サポート内容などを確認したい方へ。</p><p><a href="matsui-securities.html">松井証券の特徴・注意点を見る</a></p><span class="ad-note">広告（PR）</span><a class="ad-link" data-broker="matsui" href="https://ad2.trafficgate.net/t/r/27/6012/318497_398019" target="_blank" rel="nofollow sponsored noopener">松井証券の公式サイトを見る</a></div>
+</div>
+<p class="ad-note">最新の取引条件や費用は各証券会社の公式サイトでご確認ください。投資には元本割れのリスクがあります。</p>
+<p><a href="rakuten-vs-matsui.html">楽天証券と松井証券の違いを比較する</a></p>
+</section>
+
     <div class="related">
       <h2>関連記事</h2>
 
@@ -613,5 +641,14 @@ footer a{
   </p>
 </footer>
 
+<script>
+document.addEventListener('click',function(e){
+  const link=e.target.closest('a[href*="ad2.trafficgate.net/"]');
+  if(!link || typeof gtag !== 'function') return;
+  const broker=link.closest('[data-broker]');
+  if(!broker) return;
+  gtag('event','affiliate_click',{broker:broker.dataset.broker,link_url:link.href,page_path:location.pathname});
+});
+</script>
 </body>
 </html>
